@@ -1,9 +1,8 @@
+"""Программа 1: цена со скидкой."""
 
-# Программа для расчёта стоимости товара со скидкой
+price = float(input("Введите цену: "))
+discount = float(input("Введите скидку (%): "))
 
-price = float(input("Введите стоимость товара: "))
-discount = float(input("Введите скидку в процентах: "))
+final_price = price * (1 - discount / 100)
 
-final_price = price - (price * discount / 100)
-
-print("Стоимость со скидкой:", round(final_price, 2))
+print(f"Цена со скидкой: {final_price:.2f} руб.")

@@ -1,15 +1,28 @@
+"""Программа 2: класс Product и расчёт общей стоимости."""
 
-class Student:
-    def __init__(self, name, age, group):
+
+class Product:
+    """Товар: название, цена, количество."""
+
+    def __init__(self, name, price, qty):
         self.name = name
-        self.age = age
-        self.group = group
+        self.price = price
+        self.qty = qty
 
-    def show_info(self):
-        print("Имя:", self.name)
-        print("Возраст:", self.age)
-        print("Группа:", self.group)
+    def total(self):
+        """Общая стоимость товара."""
+        return self.price * self.qty
+
+    def info(self):
+        """Строка с информацией о товаре."""
+        return f"{self.name}: {self.price} × {self.qty} = {self.total()} руб."
 
 
-student = Student("Дауд", 18, "3ИП-9-24")
-student.show_info()
+products = [
+    Product("Кроссовки", 8500, 3),
+    Product("Ботинки", 15000, 1),
+    Product("Туфли", 12000, 5),
+]
+
+for product in products:
+    print(product.info())

@@ -1,14 +1,19 @@
+"""Программа 3: каталог товаров из списка словарей."""
 
 catalog = [
-    {"name": "Ноутбук", "price": 75000},
-    {"name": "Мышь", "price": 1500},
-    {"name": "Клавиатура", "price": 3500},
+    {"name": "Кроссовки", "price": 8500, "qty": 3},
+    {"name": "Ботинки", "price": 15000, "qty": 1},
+    {"name": "Туфли", "price": 12000, "qty": 5},
+    {"name": "Сандалии", "price": 4500, "qty": 8},
+    {"name": "Кеды", "price": 6000, "qty": 2},
 ]
 
-print("КАТАЛОГ ТОВАРОВ")
-print("--------------------")
+print("Каталог товаров:")
+total_sum = 0
+for number, item in enumerate(catalog, start=1):
+    cost = item["price"] * item["qty"]
+    total_sum += cost
+    print(f"{number}. {item['name']:<11}— {item['price']} × {item['qty']} = {cost} руб.")
 
-for item in catalog:
-    print("Название:", item["name"])
-    print("Цена:", item["price"], "руб.")
-    print("--------------------")
+print("-" * 30)
+print(f"Итого: {total_sum} руб.")
